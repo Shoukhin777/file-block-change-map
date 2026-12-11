@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "file-block-change-map",
+  "title": "File Block Change Map",
+  "summary": "Compare two stable local regular files in bounded fixed-size blocks and report coalesced changed byte ranges.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py before.bin after.bin --block-size 4096",
+    "inputs": "Two regular file paths and optional block size from one byte to 8 MiB.",
+    "outputs": "File sizes, number of differing blocks, total changed block-span bytes and up to 10000 coalesced half-open changed ranges.",
+    "documentation": "README.md",
+    "limitations": "Direct byte comparison, not rolling delta encoding. Insertions may shift later blocks. A changed block span is not an exact count of changed bytes. Rejects symlinks at initial inspection and detects common file changes during reading; use stable trusted local files, not hostile mutable paths. No writes."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "file-integrity",
+    "backup",
+    "storage",
+    "diff",
+    "block-comparison",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#FileIntegrity",
+    "#Backup",
+    "#Storage",
+    "#Diff",
+    "#BlockComparison",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Compare two stable local regular files in bounded fixed-size blocks and report coalesced changed byte ranges. Inputs: Two regular file paths and optional block size from one byte to 8 MiB. Outputs: File sizes, number of differing blocks, total changed block-span bytes and up to 10000 coalesced half-open changed ranges. Limits: Direct byte comparison, not rolling delta encoding. Insertions may shift later blocks. A changed block span is not an exact count of changed bytes. Rejects symlinks at initial inspection and detects common file changes during reading; use stable trusted local files, not hostile mutable paths. No writes.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

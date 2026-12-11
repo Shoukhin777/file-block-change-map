@@ -1,0 +1,21 @@
+# File Block Change Map
+
+> Compare two stable local regular files in bounded fixed-size blocks and report coalesced changed byte ranges.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Two regular file paths and optional block size from one byte to 8 MiB.
+- Output: File sizes, number of differing blocks, total changed block-span bytes and up to 10000 coalesced half-open changed ranges.
+- Example: python tool.py before.bin after.bin --block-size 4096
+- Test: python -m unittest -v
+- Limits: Direct byte comparison, not rolling delta encoding. Insertions may shift later blocks. A changed block span is not an exact count of changed bytes. Rejects symlinks at initial inspection and detects common file changes during reading; use stable trusted local files, not hostile mutable paths. No writes.
